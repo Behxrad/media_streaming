@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Video Player</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #111;
+            color: #eee;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        video {
+            width: 90%;
+            max-width: 1000px;
+            background: black;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+        }
+        .info {
+            margin-top: 15px;
+            opacity: 0.8;
+        }
+        h2 {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h2 id="title">Loading...</h2>
+<video id="video" controls autoplay></video>
+<div class="info">MP4 Player with Seeking Support</div>
+
+<script>
+    // ES5 Compatible Query Parameter Parser
+    function getQueryParam(name) {
+        var urlParams = window.location.search.substring(1);
+        var params = urlParams.split('&');
+
+        for (var i = 0; i < params.length; i++) {
+            var param = params[i].split('=');
+            if (param[0] === name) {
+                return decodeURIComponent(param[1] || '');
+            }
+        }
+        return null;
+    }
+
+    // Main logic
+    var videoName = getQueryParam('v');
+    var titleEl = document.getElementById('title');
+    var videoEl = document.getElementById('video');
+
+    if (videoName) {
+        titleEl.textContent = videoName;
+        videoEl.src = '/video/' + videoName;
+    } else {
+        titleEl.textContent = "No video selected";
+    }
+</script>
+
+</body>
+</html>
